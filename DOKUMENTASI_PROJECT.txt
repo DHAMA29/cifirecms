@@ -1,0 +1,717 @@
+================================================================================
+        SYSTEM KELOLA JADWAL - SISTEM INFORMASI JADWAL KELAS UNIVERSITAS
+================================================================================
+
+DESKRIPSI PROJECT
+-----------------
+Aplikasi web berbasis CodeIgniter untuk mengelola jadwal perkuliahan secara 
+real-time. Sistem ini membantu mahasiswa melihat ketersediaan ruang kuliah 
+dan admin mengelola jadwal tanpa konflik ruangan maupun dosen.
+
+
+================================================================================
+                            PENJELASAN TAMPILAN
+================================================================================
+
+1. TAMPILAN AWAL (HALAMAN PUBLIK)
+----------------------------------
+   URL: http://cifirecms.test/ atau http://10.9.213.124/
+
+   Halaman utama menampilkan semua ruang kuliah dalam bentuk card dengan 
+   informasi:
+   
+   - Nama ruang dan kode ruang
+   - Lokasi (Gedung & Lantai)
+   - Kapasitas ruangan
+   
+   STATUS REAL-TIME:
+   🔴 SEDANG DIGUNAKAN (merah) - ruangan sedang ada kelas
+   🟠 AKAN DIGUNAKAN (orange) - ruangan akan dipakai dalam 30 menit
+   🟢 SELESAI (hijau) - kelas sudah selesai
+   ⚪ TERSEDIA (abu-abu) - ruangan kosong
+   
+   - Jadwal hari ini: Mata kuliah, dosen, dan jam penggunaan
+   
+   FITUR:
+   • Filter berdasarkan gedung
+   • Pencarian ruang
+   • Informasi tanggal real-time (format Indonesia)
+   • Update status otomatis sesuai waktu
+
+
+2. DETAIL RUANGAN
+-----------------
+   Menampilkan informasi lengkap satu ruangan tertentu:
+   
+   - Spesifikasi ruang (kapasitas, fasilitas)
+   - Status ketersediaan saat ini
+   - Jadwal lengkap per hari dalam seminggu
+   - Informasi gedung dan lantai
+
+
+3. POPUP MODAL
+--------------
+   Ketika klik ruangan, muncul popup berisi:
+   
+   - Jadwal lengkap ruangan dikelompokkan per hari
+   - Waktu perkuliahan (format 24 jam WIB)
+   - Nama dosen dan mata kuliah
+   - Badge status dengan warna:
+     * Merah: Sedang Berlangsung
+     * Orange: Akan Digunakan
+     * Hijau: Selesai
+     * Abu-abu: Terjadwal
+   
+   DESAIN:
+   • Modal compact (580px)
+   • Font lebih kecil untuk efisiensi
+   • Ikon yang jelas (calendar, clock, book, user)
+   • Clean dan mudah dibaca
+
+
+4. LOGIN ADMIN
+--------------
+   URL: http://cifirecms.test/l-admin/
+
+   Halaman login minimalis dengan:
+   
+   - Background putih polos (tanpa gradient)
+   - Title: "System Kelola Jadwal" (font hitam profesional)
+   - Form username dan password
+   - Tombol masuk hitam solid (#111827)
+   - Link lupa password (abu-abu)
+   
+   DESAIN:
+   • Simple, clean, tanpa logo
+   • Border abu-abu tipis (#e5e7eb)
+   • Fokus pada profesionalitas
+   • Tidak ada elemen dekoratif
+
+
+5. DASHBOARD ADMIN
+------------------
+   URL: http://cifirecms.test/l-admin/ruangkelas
+   
+   Halaman utama admin menampilkan:
+   
+   STATISTIK (4 Card):
+   📊 Total Ruang Kelas
+   👨‍🏫 Total Dosen
+   📅 Total Jadwal Aktif
+   🏫 Ruang Sedang Digunakan
+   
+   TABEL JADWAL HARI INI:
+   - Ruang kuliah yang aktif
+   - Mata kuliah & dosen
+   - Jam perkuliahan (HH:MM - HH:MM)
+   - Status real-time:
+     * Badge merah: Berlangsung
+     * Badge orange: Akan Digunakan
+     * Badge hijau: Selesai
+
+
+6. HALAMAN DOSEN
+----------------
+   URL: http://cifirecms.test/l-admin/ruangkelas/dosen
+   
+   Manajemen data dosen dengan:
+   
+   TABEL DATA:
+   • NIP (Nomor Induk Pegawai)
+   • Nama Lengkap
+   • Mata Kuliah yang diampu
+   • Fakultas/Jurusan
+   • Status (Aktif/Nonaktif)
+   
+   FITUR:
+   ✓ Pencarian dosen
+   ✓ Filter status (Aktif/Nonaktif)
+   ✓ Tombol Edit (ikon pensil)
+   ✓ Tombol Hapus (ikon trash dengan konfirmasi)
+   ✓ Export data (Excel/PDF)
+   ✓ Pagination
+   
+   FORM INPUT DOSEN:
+   - NIP (auto-generate atau manual)
+   - Nama lengkap (required)
+   - Mata kuliah yang diampu (required)
+   - Fakultas/Jurusan (required)
+   - Email (optional)
+   - Telepon (optional)
+   - Status: Aktif/Nonaktif
+
+
+7. HALAMAN RUANG KELAS
+----------------------
+   URL: http://cifirecms.test/l-admin/ruangkelas/ruang
+   
+   Manajemen ruangan dengan:
+   
+   TABEL DATA:
+   • Kode Ruang (RK-101, RK-102, dll)
+   • Nama Ruangan
+   • Gedung
+   • Lantai
+   • Kapasitas mahasiswa
+   • Status (Aktif/Nonaktif)
+   
+   FITUR:
+   ✓ Pencarian ruangan
+   ✓ Filter berdasarkan gedung
+   ✓ Tombol Edit & Hapus
+   ✓ Export data
+   
+   FORM INPUT RUANG:
+   - Kode ruang (required, unique) - Contoh: RK-101
+   - Nama ruangan (required) - Contoh: Ruang Kuliah 101
+   - Gedung (required) - Contoh: Gedung A
+   - Lantai (optional) - Contoh: Lantai 1
+   - Kapasitas (required, numeric) - Contoh: 40
+   - Fasilitas (optional) - Contoh: AC, Proyektor, Whiteboard
+   - Keterangan (optional)
+   - Status: Aktif/Nonaktif
+
+
+8. HALAMAN JADWAL
+-----------------
+   URL: http://cifirecms.test/l-admin/ruangkelas/jadwal
+   
+   Manajemen jadwal perkuliahan dengan:
+   
+   TABEL DATA:
+   • Ruang Kuliah (Nama + Kode)
+   • Hari (Senin - Minggu)
+   • Jam (HH:MM - HH:MM format 24 jam WIB)
+   • Mata Kuliah
+   • Dosen
+   • Status dengan badge berwarna:
+     * Badge hijau: Aktif (badge-success)
+     * Badge biru: Selesai (badge-info)
+     * Badge merah: Dibatalkan (badge-danger)
+   
+   FITUR:
+   ✓ Filter berdasarkan hari
+   ✓ Pencarian (ruang, dosen, mata kuliah)
+   ✓ Tombol Edit & Hapus
+   ✓ Export data
+   ✓ Pagination
+   
+   INFORMASI TAMBAHAN:
+   - Semester/Tahun ajaran
+   - Tanggal spesifik (untuk kelas pengganti)
+   - Keterangan
+
+
+9. AKSI HAPUS
+-------------
+   Konfirmasi hapus menggunakan SweetAlert2:
+   
+   PROSES:
+   1. User klik tombol hapus (ikon trash merah)
+   2. Modal konfirmasi muncul dengan:
+      - Judul: "Apakah Anda yakin?"
+      - Pesan: "Data yang dihapus tidak dapat dikembalikan!"
+      - Ikon warning (!)
+      - Tombol "Batal" (abu-abu)
+      - Tombol "Ya, Hapus!" (merah)
+   
+   3. Jika konfirmasi Ya:
+      - Loading indicator
+      - Request AJAX ke server
+      - Notifikasi sukses (hijau) atau error (merah)
+      - Tabel otomatis refresh
+   
+   PROTEKSI:
+   ⚠️ Data yang sudah dihapus akan hilang permanen
+   ⚠️ Hanya admin dengan permission "delete" yang bisa hapus
+
+
+10. TAMBAH DOSEN
+----------------
+    URL: http://cifirecms.test/l-admin/ruangkelas/add_dosen
+    
+    Form input dosen baru:
+    
+    FIELD YANG WAJIB DIISI:
+    ✓ NIP - Nomor Induk Pegawai (unique)
+    ✓ Nama Lengkap - Nama lengkap dosen
+    ✓ Mata Kuliah - Mata kuliah yang diampu
+    ✓ Fakultas/Jurusan - Fakultas tempat mengajar
+    
+    FIELD OPTIONAL:
+    • Email
+    • Nomor Telepon
+    • Alamat
+    • Keterangan
+    
+    STATUS:
+    • Default: Aktif
+    • Bisa diubah menjadi Nonaktif
+    
+    VALIDASI:
+    ⚠️ NIP harus unik (tidak boleh duplikat)
+    ⚠️ Format email harus valid (jika diisi)
+    ⚠️ Nomor telepon hanya angka
+    
+    PETUNJUK:
+    • Placeholder pada setiap input
+    • Label yang jelas
+    • Error message berwarna merah di bawah input
+    • Required field ditandai dengan tanda bintang (*)
+
+
+11. TAMBAH RUANG KELAS
+----------------------
+    URL: http://cifirecms.test/l-admin/ruangkelas/add_ruang
+    
+    Form input ruangan baru:
+    
+    FIELD YANG WAJIB DIISI:
+    ✓ Kode Ruang - Kode unique (Contoh: RK-101, RK-A201)
+    ✓ Nama Ruangan - Nama lengkap (Contoh: Ruang Kuliah 101)
+    ✓ Gedung - Nama gedung (Contoh: Gedung A, Gedung Utama)
+    ✓ Kapasitas - Jumlah mahasiswa (Contoh: 40, 50, 100)
+    
+    FIELD OPTIONAL:
+    • Lantai - Nomor lantai (Contoh: 1, 2, 3)
+    • Fasilitas - Deskripsi fasilitas (Contoh: AC, Proyektor, Sound System)
+    • Keterangan - Informasi tambahan
+    
+    STATUS:
+    • Default: Aktif
+    • Bisa diubah menjadi Nonaktif
+    
+    VALIDASI:
+    ⚠️ Kode ruang harus unik (tidak boleh duplikat)
+    ⚠️ Kapasitas harus berupa angka positif
+    ⚠️ Kapasitas minimal 1 orang
+    
+    PETUNJUK:
+    • Gunakan kode yang konsisten (misal: RK-XXX atau A-XXX)
+    • Kapasitas disesuaikan dengan ukuran ruangan
+    • Fasilitas pisahkan dengan koma
+
+
+12. TAMBAH JADWAL
+-----------------
+    URL: http://cifirecms.test/l-admin/ruangkelas/add_jadwal
+    
+    Form input jadwal dengan FITUR ANTI-BENTROK:
+    
+    FIELD INPUT:
+    ✓ Pilih Ruangan - Dropdown dengan Select2 (required)
+    ✓ Pilih Dosen - Dropdown dengan Select2 + mata kuliah (required)
+    ✓ Hari - Dropdown: Senin, Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu (required)
+    ✓ Jam Mulai - Input time picker format 24 jam (required)
+    ✓ Jam Selesai - Input time picker format 24 jam (required)
+    • Tanggal Spesifik - Date picker (optional, untuk kelas pengganti)
+    • Semester - Input text (optional) - Contoh: Ganjil 2025/2026
+    • Keterangan - Textarea (optional)
+    
+    STATUS:
+    • Otomatis diset: "Aktif"
+    • Tidak bisa diubah saat tambah (hanya saat edit)
+    
+    PETUNJUK WAKTU:
+    📌 Format 24 jam (WIB - Waktu Indonesia Barat)
+    📌 Contoh:
+       - 09:20 = Jam 9 pagi 20 menit
+       - 13:30 = Jam 1 siang 30 menit
+       - 15:45 = Jam 3 sore 45 menit
+       - 19:00 = Jam 7 malam
+    
+    ⏱️ VALIDASI DURASI:
+    ⚠️ Durasi minimal: 30 menit
+    ⚠️ Durasi maksimal: 24 jam
+    ⚠️ Jam selesai harus lebih besar dari jam mulai (kecuali lintas tengah malam)
+    
+    
+    ═══════════════════════════════════════════════════════════════════════
+    🚀 FITUR UNGGULAN: REAL-TIME VALIDATION (ANTI-BENTROK)
+    ═══════════════════════════════════════════════════════════════════════
+    
+    Saat user memilih Hari, Jam Mulai, dan Jam Selesai, sistem otomatis:
+    
+    1️⃣ CEK RUANGAN BENTROK:
+       • Sistem query database untuk jadwal yang bentrok
+       • Ruangan yang sedang dipakai akan:
+         - Tetap muncul di dropdown
+         - Menjadi DISABLED (tidak bisa dipilih)
+         - Diberi label "(Sedang dipakai)"
+         - Teks berwarna abu-abu
+    
+    2️⃣ CEK DOSEN BENTROK:
+       • Sistem query database untuk dosen yang mengajar
+       • Dosen yang sedang mengajar akan:
+         - Tetap muncul di dropdown
+         - Menjadi DISABLED (tidak bisa dipilih)
+         - Diberi label "(Sedang mengajar)"
+         - Teks berwarna abu-abu
+    
+    3️⃣ REAL-TIME UPDATE:
+       • Setiap kali ubah hari/jam → AJAX request ke server
+       • List ruangan & dosen otomatis update
+       • Tidak perlu refresh halaman
+       • Validasi instant sebelum submit
+    
+    4️⃣ VISUAL FEEDBACK:
+       • Opsi yang disabled terlihat jelas (abu-abu)
+       • User tetap bisa lihat semua pilihan
+       • User tahu ruangan/dosen mana yang tidak tersedia
+       • Mencegah kesalahan input
+    
+    5️⃣ VALIDASI FINAL:
+       • Saat submit form, validasi server-side tetap berjalan
+       • Double protection (client + server)
+       • Error message detail jika tetap ada bentrok
+       • Menampilkan jadwal yang bentrok sebagai referensi
+    
+    CONTOH SKENARIO:
+    ─────────────────
+    User input:
+    - Hari: Senin
+    - Jam Mulai: 09:00
+    - Jam Selesai: 11:00
+    
+    Sistem cek:
+    ✓ Ruang Kuliah 101 → Tersedia ✅
+    ✗ Ruang Kuliah 102 → Sedang dipakai (09:00-10:30) ⛔ [DISABLED]
+    ✓ Ruang Kuliah 201 → Tersedia ✅
+    
+    ✓ Dr. Budi → Tersedia ✅
+    ✗ Dr. Rina → Sedang mengajar (08:00-10:00) ⛔ [DISABLED]
+    ✓ Prof. Anton → Tersedia ✅
+    
+    User hanya bisa pilih: RK-101, RK-201, Dr. Budi, Prof. Anton
+    
+    
+    ═══════════════════════════════════════════════════════════════════════
+    📊 ALGORITMA DETEKSI BENTROK
+    ═══════════════════════════════════════════════════════════════════════
+    
+    Jadwal bentrok jika:
+    (jam_mulai_baru < jam_selesai_existing) AND (jam_selesai_baru > jam_mulai_existing)
+    
+    Contoh:
+    Existing: 09:00 - 11:00
+    Baru: 10:00 - 12:00 → BENTROK ⛔ (10:00 < 11:00 AND 12:00 > 09:00)
+    Baru: 11:00 - 13:00 → AMAN ✅ (11:00 = 11:00, tidak overlap)
+    Baru: 07:00 - 09:00 → AMAN ✅ (09:00 = 09:00, tidak overlap)
+
+
+================================================================================
+                              TEKNOLOGI YANG DIGUNAKAN
+================================================================================
+
+BACKEND:
+--------
+• Framework: CodeIgniter 3.1.11
+• PHP Version: 8.3.16
+• Database: MySQL (MariaDB)
+• Server: Apache 2.4.62 (Win64)
+• Timezone: Asia/Jakarta (WIB)
+
+FRONTEND:
+---------
+• CSS Framework: Bootstrap 4
+• JavaScript Library: jQuery 3.6.0
+• Select2: 4.0.13 (dropdown dengan search)
+• DataTables: 1.11.x (tabel interaktif)
+• SweetAlert2: 11.x (modal konfirmasi)
+• Font Awesome: 5.x (icons)
+
+FITUR KHUSUS:
+-------------
+• Real-time status update
+• AJAX untuk operasi tanpa reload
+• Responsive design (mobile-friendly)
+• Anti-collision system untuk jadwal
+• Timezone-aware (semua waktu dalam WIB)
+• Auto-disable untuk ruangan/dosen yang bentrok
+
+
+================================================================================
+                                   DESAIN UI/UX
+================================================================================
+
+COLOR SCHEME:
+-------------
+• Primary: Abu-abu profesional (#64748b, #475569)
+• Accent: Hitam (#111827, #1f2937)
+• Background: Putih bersih (#ffffff)
+• Border: Abu-abu terang (#e2e8f0, #e5e7eb)
+
+STATUS COLORS:
+--------------
+🔴 Merah (#dc2626) - Sedang Berlangsung / Danger
+🟠 Orange (#f59e0b) - Akan Digunakan / Warning
+🟢 Hijau (#059669) - Selesai / Success
+🔵 Biru (#3b82f6) - Info
+⚪ Abu-abu (#6b7280) - Tersedia / Terjadwal
+
+TYPOGRAPHY:
+-----------
+• Font Family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif
+• Title Size: 1.75rem (28px)
+• Body Text: 0.95rem (15.2px)
+• Small Text: 0.85rem (13.6px)
+
+LAYOUT:
+-------
+• Container Max Width: 1400px
+• Card Padding: 20px - 40px
+• Border Radius: 6px - 12px
+• Box Shadow: Subtle (0 1px 3px rgba(0,0,0,0.08))
+
+INTERACTION:
+------------
+• Transition: 0.2s ease
+• Hover Effects: Subtle elevation
+• Button States: Clear visual feedback
+• Form Validation: Real-time dengan color coding
+
+
+================================================================================
+                              FITUR KEAMANAN
+================================================================================
+
+1. AUTHENTICATION:
+   • Login dengan username & password
+   • Session management
+   • Auto logout setelah inaktif
+   • Password hashing (bcrypt)
+
+2. AUTHORIZATION:
+   • Role-based access control (RBAC)
+   • Permission checking (create, read, update, delete)
+   • Protected routes untuk admin area
+
+3. VALIDASI:
+   • Input validation (client + server side)
+   • SQL injection protection (Active Record)
+   • XSS protection (output escaping)
+   • CSRF protection (token)
+
+4. DATA INTEGRITY:
+   • Unique constraint (NIP, Kode Ruang)
+   • Foreign key relationships
+   • Transaction untuk operasi critical
+   • Soft delete (status nonaktif)
+
+
+================================================================================
+                            STRUKTUR DATABASE
+================================================================================
+
+TABEL UTAMA:
+------------
+
+1. tb_ruang_kelas
+   - id (PK, AUTO_INCREMENT)
+   - kode_ruang (UNIQUE, VARCHAR)
+   - nama_ruang (VARCHAR)
+   - gedung (VARCHAR)
+   - lantai (INT)
+   - kapasitas (INT)
+   - fasilitas (TEXT)
+   - status (ENUM: 'aktif', 'nonaktif')
+   - keterangan (TEXT)
+   - created_at (TIMESTAMP)
+   - updated_at (TIMESTAMP)
+
+2. tb_dosen
+   - id (PK, AUTO_INCREMENT)
+   - nip (UNIQUE, VARCHAR)
+   - nama_dosen (VARCHAR)
+   - mata_kuliah (VARCHAR)
+   - fakultas (VARCHAR)
+   - email (VARCHAR)
+   - telepon (VARCHAR)
+   - status (ENUM: 'aktif', 'nonaktif')
+   - created_at (TIMESTAMP)
+   - updated_at (TIMESTAMP)
+
+3. tb_jadwal_kelas
+   - id (PK, AUTO_INCREMENT)
+   - id_ruang (FK → tb_ruang_kelas.id)
+   - id_dosen (FK → tb_dosen.id)
+   - hari (ENUM: 'Senin', 'Selasa', ..., 'Minggu')
+   - jam_mulai (TIME)
+   - jam_selesai (TIME)
+   - tanggal (DATE, NULL) - untuk jadwal spesifik
+   - semester (VARCHAR)
+   - status (ENUM: 'aktif', 'selesai', 'dibatalkan')
+   - keterangan (TEXT)
+   - created_at (TIMESTAMP)
+   - updated_at (TIMESTAMP)
+
+
+================================================================================
+                            FORMAT WAKTU
+================================================================================
+
+PENTING - SEMUA WAKTU MENGGUNAKAN FORMAT WIB (UTC+7):
+------------------------------------------------------
+
+1. FORMAT INPUT:
+   • Jam Mulai: HH:MM (24 jam) - Contoh: 09:20, 13:30, 19:00
+   • Jam Selesai: HH:MM (24 jam) - Contoh: 11:00, 15:45, 21:00
+
+2. FORMAT DISPLAY:
+   • Card Jadwal: HH:MM - HH:MM - Contoh: 09:20 - 11:00
+   • Modal: HH:MM - HH:MM - Contoh: 13:30 - 15:45
+   • Dashboard: HH:MM - HH:MM - Contoh: 08:00 - 10:00
+
+3. TIMEZONE SETTING:
+   • PHP: date_default_timezone_set('Asia/Jakarta');
+   • Database: Store dalam TIME format (HH:MM:SS)
+   • Display: Substr 0,5 untuk HH:MM only
+
+4. CONTOH WAKTU:
+   07:00 = Jam 7 pagi
+   09:20 = Jam 9 pagi 20 menit
+   12:00 = Jam 12 siang
+   13:30 = Jam 1 siang 30 menit
+   15:45 = Jam 3 sore 45 menit
+   19:00 = Jam 7 malam
+   21:30 = Jam 9 malam 30 menit
+
+
+================================================================================
+                        CARA AKSES SISTEM
+================================================================================
+
+AKSES LOKAL (Development):
+---------------------------
+1. Public/Mahasiswa: http://cifirecms.test/
+2. Admin: http://cifirecms.test/l-admin/
+
+AKSES JARINGAN (LAN):
+---------------------
+1. Public/Mahasiswa: http://10.9.213.124/
+2. Admin: http://10.9.213.124/l-admin/
+
+DEFAULT LOGIN ADMIN:
+--------------------
+Username: admin
+Password: [sesuai setup database]
+
+
+================================================================================
+                          WORKFLOW PENGGUNA
+================================================================================
+
+MAHASISWA/PUBLIK:
+-----------------
+1. Buka halaman utama
+2. Lihat daftar ruang kuliah dengan status real-time
+3. Filter berdasarkan gedung (optional)
+4. Cari ruangan tertentu (optional)
+5. Klik ruangan untuk lihat detail jadwal
+6. Lihat popup modal dengan jadwal lengkap per hari
+
+ADMIN - KELOLA DOSEN:
+---------------------
+1. Login ke admin panel
+2. Menu Dosen → Klik "Tambah Dosen"
+3. Isi form: NIP, Nama, Mata Kuliah, Fakultas
+4. Submit → Dosen masuk ke database dengan status "Aktif"
+5. Edit dosen: Klik tombol edit, ubah data, simpan
+6. Hapus dosen: Klik tombol hapus, konfirmasi, data terhapus
+
+ADMIN - KELOLA RUANGAN:
+-----------------------
+1. Login ke admin panel
+2. Menu Ruang Kelas → Klik "Tambah Ruang"
+3. Isi form: Kode, Nama, Gedung, Lantai, Kapasitas
+4. Tambahkan fasilitas (optional)
+5. Submit → Ruangan aktif dan muncul di halaman publik
+6. Edit/Hapus: Sama seperti dosen
+
+ADMIN - KELOLA JADWAL:
+----------------------
+1. Login ke admin panel
+2. Menu Jadwal → Klik "Tambah Jadwal"
+3. Pilih Hari (misal: Senin)
+4. Input Jam Mulai (misal: 09:00)
+5. Input Jam Selesai (misal: 11:00)
+6. Sistem OTOMATIS disable ruangan/dosen yang bentrok
+7. Pilih Ruangan dari list yang tersedia (hijau)
+8. Pilih Dosen dari list yang tersedia (hijau)
+9. Isi semester dan keterangan (optional)
+10. Submit → Jadwal tersimpan
+11. Sistem validasi final untuk pastikan tidak ada bentrok
+12. Jadwal muncul di halaman publik dengan status real-time
+
+
+================================================================================
+                          TROUBLESHOOTING
+================================================================================
+
+MASALAH: Waktu tidak sesuai (salah timezone)
+SOLUSI: Pastikan timezone PHP diset ke 'Asia/Jakarta' di public/index.php
+
+MASALAH: Status ruangan tidak update
+SOLUSI: Clear browser cache dan refresh halaman
+
+MASALAH: Ruangan masih bisa dipilih padahal bentrok
+SOLUSI: Pastikan JavaScript berjalan, cek console browser untuk error
+
+MASALAH: Jam selesai lebih kecil dari jam mulai
+SOLUSI: Gunakan format 24 jam yang benar (12:00 untuk siang, bukan 01:00)
+
+MASALAH: Error "Unclosed brace" di model
+SOLUSI: Pastikan semua function memiliki closing brace yang benar
+
+MASALAH: Login gagal
+SOLUSI: Cek username/password, pastikan user ada di database
+
+
+================================================================================
+                          CATATAN PENTING
+================================================================================
+
+⚠️ PENTING:
+-----------
+1. Semua waktu ditampilkan dalam format 24 jam WIB
+2. Ruangan dengan status "Nonaktif" tidak muncul di halaman publik
+3. Dosen dengan status "Nonaktif" tidak bisa dipilih untuk jadwal baru
+4. Jadwal dengan status "Dibatalkan" tidak muncul di halaman publik
+5. Status real-time berubah otomatis sesuai waktu sistem
+
+📝 TIPS:
+--------
+1. Gunakan kode ruang yang konsisten (misal: RK-XXX)
+2. Pastikan kapasitas ruangan sesuai dengan jumlah mahasiswa
+3. Buat jadwal dengan jarak waktu yang cukup (minimal 30 menit)
+4. Isi semester untuk memudahkan filter jadwal per periode
+5. Gunakan tanggal spesifik untuk kelas pengganti/insidental
+
+🔐 KEAMANAN:
+------------
+1. Jangan share kredensial login admin
+2. Logout setelah selesai menggunakan sistem admin
+3. Backup database secara berkala
+4. Update password secara periodik
+
+
+================================================================================
+                              KONTAK & SUPPORT
+================================================================================
+
+Developer: [Your Name]
+Email: [Your Email]
+Project Repository: [GitHub URL jika ada]
+
+Dokumentasi ini dibuat pada: 13 Januari 2026
+Versi Aplikasi: 1.0
+Framework: CodeIgniter 3.1.11
+
+================================================================================
+                          TERIMA KASIH
+================================================================================
+
+Sistem ini dibuat untuk memudahkan pengelolaan jadwal perkuliahan secara 
+digital dan real-time. Semoga bermanfaat!
+
+================================================================================
